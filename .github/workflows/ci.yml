@@ -1,0 +1,81 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install
+        run: pip install -r requirements.txt
+      - name: Safe env
+        run: |
+          echo "ALPHA_ENV=paper" >> $env:GITHUB_ENV
+          echo "DATA_SOURCE=mainnet" >> $env:GITHUB_ENV
+          echo "DRY_RUN=1" >> $env:GITHUB_ENV
+          echo "PYTHONUTF8=1" >> $env:GITHUB_ENV
+          echo "MAX_ORDER_NOTIONAL_USDT=100" >> $env:GITHUB_ENV
+      - name: Pytest
+        run: pytest -q
+      - name: Diag smoke
+        run: |
+          py -3.11 -X utf8 -m alpha_bot.commands diag data --poll > diag_data.json
+          py -3.11 -X utf8 -m alpha_bot.commands diag book BTCUSDT > diag_book.json
+          python - <<PY
+          import json, sys
+          with open("diag_data.json", "r", encoding="utf-8") as fh:
+              d = json.load(fh)
+          assert d.get("ok") is True, f"diag data not OK: {d}"
+          with open("diag_book.json", "r", encoding="utf-8") as fh:
+              b = json.load(fh)
+          assert all(k in b for k in ("bid", "ask", "mid")), f"diag book missing keys: {b}"
+          print("CI diag checks: OK")
+          PY
+name: CI Smoke Tests
+
+on:
+  push:
+    branches: [ main, master, develop, fix/** ]
+  pull_request:
+    branches: [ main, master, develop ]
+
+jobs:
+  smoke-tests:
+    name: Smoke Tests (Mock Backend)
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ['3.13']
+
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
+
+      - name: Configurar Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: 'pip'
+
+      - name: Instalar dependencias
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Ejecutar CI Smoke (Mock)
+        env:
+          ALPHA_ENV: mock
+          HEADLESS: 1
+        run: python -m scripts.ci_smoke
+
+      - name: Subir logs si falla
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: logs-${{ matrix.os }}-${{ matrix.python-version }}
+          path: logs/
+          retention-days: 7

@@ -1,0 +1,15 @@
+venv/
+.git/
+.pytest_cache/
+.ruff_cache/
+__pycache__/
+runtime/
+*.log
+*.tmp
+*.sqlite
+*.db
+binance_state*.json
+Keys*.env
+.env
+Keys_live.env
+Keys_testnet.env

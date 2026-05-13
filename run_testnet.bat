@@ -1,0 +1,10 @@
+@echo off
+set "DOTENV_PATH=Keys_testnet.env"
+set "ALPHA_ENV=testnet"
+set "ALPHA_ENV_MARKER=TESTNET_OK_V1"
+set "BINANCE_TESTNET_API_KEY=testnet_key"
+set "BINANCE_TESTNET_API_SECRET=testnet_secret"
+set "BINANCE_TESTNET_BASE_URL=https://testnet.binance.vision/api"
+set "BINANCE_TESTNET_SIG_ALGO=hmac"
+set "HEADLESS=1"
+python main.py

@@ -1,0 +1,69 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+
+# Entornos virtuales
+venv/
+.venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Paquetes/artefactos
+build/
+dist/
+.eggs/
+*.egg-info/
+wheels/
+pip-wheel-metadata/
+
+# Tests y cache
+.pytest_cache/
+.tox/
+.nox/
+.coverage
+htmlcov/
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Logs
+*.log
+logs/
+
+# Variables de entorno y secretos
+.env
+.env.*
+*.env
+Keys.env
+keys.env
+Keys*.env
+
+# Templates (sí se suben)
+!*.template
+!.env.example
+
+# Estado runtime
+binance_state.json
+binance_state.json.tmp
+state.json
+state_*.json
+*.json.tmp
+
+# Herramientas de IA
+.aider*
+agent_sessions/
+agent_log.json
+repo_index_trailbot/
+
+# IDEs
+.vscode/
+.idea/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db

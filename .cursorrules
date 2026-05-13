@@ -1,0 +1,14 @@
+Siempre responde en español (rioplatense).
+
+# Instrucciones para Cursor en este repo
+- Lenguaje principal: Python 3.13
+- No editar Keys*.env ni credenciales.
+- Mantener compatibilidad: PAPER, TESTNET, LIVE.
+- Archivo de entrada del bot: main.py
+- Módulos críticos:
+  - alpha_bot/adapters/backend.py (fachada)
+  - alpha_bot/adapters/binance_testnet.py / binance_live.py
+  - state_manager.py, display_manager.py, order_manager.py, console_interface.py
+- Objetivo: Bot plug&play que funcione igual en TESTNET y LIVE cambiando solo env.
+- Al renombrar funciones en backend, proveer shims para no romper imports existentes.
+- Cuando cambies contratos del backend, actualiza order_manager y state_manager juntos.

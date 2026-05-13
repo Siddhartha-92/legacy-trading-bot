@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trailbot-alpha"
+version = "0.0.1"
+requires-python = ">=3.11"
+description = "Alpha trading bot (core + bridge)"
+authors = [{ name = "Siddhartha-92" }]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["alpha_bot*"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+filterwarnings = [
+  "ignore:.*WebSocketClientProtocol is deprecated.*:DeprecationWarning",
+  "ignore:.*websockets.legacy is deprecated.*:DeprecationWarning",
+  "ignore:.*There is no current event loop.*:DeprecationWarning",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "B", "I"]
+ignore = ["E501"]

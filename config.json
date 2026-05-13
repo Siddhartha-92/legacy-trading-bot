@@ -1,0 +1,10 @@
+{
+  "symbol": "LINKUSDT",
+  "refresh_interval": 300,
+  "check_interval": 3,
+  "trailing_interval": 5,
+  "scheduler_interval": 10,
+  "price_interval": 15,
+  "fallback_timeout": 10,
+  "state_file": "binance_state.json"
+}
