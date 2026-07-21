@@ -35,6 +35,22 @@
             border-bottom: 1px solid #334155;
         }
 
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: center;
+            gap: 48px;
+        }
+
+        .avatar {
+            width: 190px;
+            height: 190px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #38bdf8;
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+        }
+
         .tag {
             display: inline-block;
             padding: 6px 12px;
@@ -100,6 +116,10 @@
             padding: 65px 0;
         }
 
+        section + section {
+            border-top: 1px solid rgba(51, 65, 85, 0.55);
+        }
+
         h2 {
             margin: 0 0 25px;
             font-size: 30px;
@@ -142,6 +162,42 @@
             font-weight: bold;
         }
 
+        .experience-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .experience-card {
+            padding: 22px;
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 14px;
+        }
+
+        .experience-card h3 {
+            margin: 0 0 5px;
+            color: #ffffff;
+            font-size: 19px;
+        }
+
+        .experience-company {
+            margin: 0;
+            color: #38bdf8;
+            font-weight: bold;
+        }
+
+        .experience-date {
+            margin: 4px 0 12px;
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .experience-card p:last-child {
+            margin-bottom: 0;
+            color: #cbd5e1;
+        }
+
         .skills {
             display: flex;
             flex-wrap: wrap;
@@ -163,13 +219,27 @@
             text-align: center;
         }
 
-        @media (max-width: 600px) {
+        @media (max-width: 760px) {
             header {
                 padding-top: 60px;
             }
 
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .avatar {
+                width: 145px;
+                height: 145px;
+                grid-row: 1;
+            }
+
             .subtitle {
                 font-size: 19px;
+            }
+
+            .experience-grid {
+                grid-template-columns: 1fr;
             }
         }
     </style>
@@ -178,41 +248,101 @@
 <body>
 
 <header>
-    <div class="container">
-        <span class="tag">Operations · Automation · Data Analytics</span>
+    <div class="container hero">
+        <div>
+            <span class="tag">Operations · Automation · Data Analytics</span>
 
-        <h1>Francisco Miguel</h1>
+            <h1>Francisco Miguel</h1>
 
-        <p class="subtitle">
-            Operations professional building efficient systems, processes and automation tools.
-        </p>
+            <p class="subtitle">
+                Operations professional building efficient systems, processes and automation tools.
+            </p>
 
-        <p class="intro">
-            I have 5+ years of experience supporting U.S.-facing remote operations,
-            coordinating teams, managing escalations, producing KPI reporting and
-            improving operational processes. I am currently expanding my expertise
-            in Python, data analytics and automation.
-        </p>
+            <p class="intro">
+                I have 5+ years of experience supporting U.S.-facing remote operations,
+                coordinating teams, managing escalations, producing KPI reporting and
+                improving operational processes. I am currently expanding my expertise
+                in Python, data analytics and automation.
+            </p>
 
-        <div class="buttons">
-            <a class="button button-primary"
-               href="https://github.com/Siddhartha-92"
-               target="_blank"
-               rel="noopener noreferrer">
-                View GitHub
-            </a>
+            <div class="buttons">
+                <a class="button button-primary"
+                   href="Francisco_Miguel_Resume.pdf"
+                   download>
+                    Download Resume
+                </a>
 
-            <a class="button button-secondary"
-               href="https://github.com/Siddhartha-92/legacy-trading-bot"
-               target="_blank"
-               rel="noopener noreferrer">
-                View Source Code
-            </a>
+                <a class="button button-secondary"
+                   href="https://github.com/Siddhartha-92"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    View GitHub
+                </a>
+
+                <a class="button button-secondary"
+                   href="https://github.com/Siddhartha-92/legacy-trading-bot"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    View Source Code
+                </a>
+            </div>
         </div>
+
+        <img class="avatar"
+             src="https://avatars.githubusercontent.com/u/193527446?v=4"
+             alt="Francisco Miguel">
     </div>
 </header>
 
 <main>
+
+    <section>
+        <div class="container">
+            <h2>Professional Experience</h2>
+
+            <div class="experience-grid">
+                <article class="experience-card">
+                    <h3>Lead Operations Coordinator</h3>
+                    <p class="experience-company">SafeLocks SRL</p>
+                    <p class="experience-date">2023 – 2026</p>
+                    <p>
+                        Coordinated field operations, technician workflows, deployments,
+                        KPI reporting and process improvements across multiple locations.
+                    </p>
+                </article>
+
+                <article class="experience-card">
+                    <h3>Internal Support Agent</h3>
+                    <p class="experience-company">Fluid Truck · Remote, U.S.</p>
+                    <p class="experience-date">2022 – 2023</p>
+                    <p>
+                        Supported distributed operations across 10+ U.S. regions,
+                        managed escalations and created standardized procedures and SOPs.
+                    </p>
+                </article>
+
+                <article class="experience-card">
+                    <h3>Co-founder & Sales Manager</h3>
+                    <p class="experience-company">Baires Fabric Music Production</p>
+                    <p class="experience-date">2020 – 2022</p>
+                    <p>
+                        Managed international clients, contracts, project pipelines and
+                        delivery coordination across more than 25 countries.
+                    </p>
+                </article>
+
+                <article class="experience-card">
+                    <h3>Client Acquisition Specialist</h3>
+                    <p class="experience-company">SentinelOne</p>
+                    <p class="experience-date">2017 – 2020</p>
+                    <p>
+                        Conducted B2B outreach to cybersecurity decision-makers and
+                        coordinated qualified opportunities with regional sales teams.
+                    </p>
+                </article>
+            </div>
+        </div>
+    </section>
 
     <section>
         <div class="container">
