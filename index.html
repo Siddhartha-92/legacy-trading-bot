@@ -108,7 +108,7 @@
 
         .projects {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            grid-template-columns: minmax(280px, 650px);
             gap: 22px;
         }
 
@@ -132,6 +132,7 @@
 
         .card-links {
             display: flex;
+            flex-wrap: wrap;
             gap: 16px;
             margin-top: 20px;
         }
@@ -196,13 +197,15 @@
         <div class="buttons">
             <a class="button button-primary"
                href="https://github.com/Siddhartha-92"
-               target="_blank">
+               target="_blank"
+               rel="noopener noreferrer">
                 View GitHub
             </a>
 
             <a class="button button-secondary"
                href="https://github.com/Siddhartha-92/legacy-trading-bot"
-               target="_blank">
+               target="_blank"
+               rel="noopener noreferrer">
                 View Source Code
             </a>
         </div>
@@ -213,10 +216,9 @@
 
     <section>
         <div class="container">
-            <h2>Projects</h2>
+            <h2>Featured Project</h2>
 
             <div class="projects">
-
                 <article class="card">
                     <h3>Legacy Trading Bot</h3>
 
@@ -228,7 +230,8 @@
 
                     <div class="card-links">
                         <a href="https://github.com/Siddhartha-92/legacy-trading-bot"
-                           target="_blank">
+                           target="_blank"
+                           rel="noopener noreferrer">
                             Repository
                         </a>
 
@@ -237,24 +240,6 @@
                         </a>
                     </div>
                 </article>
-
-                <article class="card">
-                    <h3>TrailBot Alpha</h3>
-
-                    <p>
-                        Trading automation project focused on API integrations,
-                        real-time data processing, risk management and scalable
-                        software architecture.
-                    </p>
-
-                    <div class="card-links">
-                        <a href="https://github.com/Siddhartha-92/TrailBot-Alpha"
-                           target="_blank">
-                            Repository
-                        </a>
-                    </div>
-                </article>
-
             </div>
         </div>
     </section>
